@@ -1,0 +1,89 @@
+@* Views/Contracts/Index.cshtml *@
+@model Azure.Data.Tables.TableEntity
+@{
+    ViewData["Title"] = "Dummy Contracts";
+    var hasExisting = Model?.GetString("ContractFilePath") is string p && !string.IsNullOrWhiteSpace(p);
+    var uploadedAt  = Model?.GetDateTimeOffset("ContractUploadedAt");
+    var path        = Model?.GetString("ContractFilePath");
+    var status      = Model?.GetString("ContractStatus") ?? (hasExisting ? "Uploaded" : "—");
+    var downloadUrl = ViewBag.DownloadUrl as string;
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="display-6 m-0">Dummy Contracts</h1>
+    </div>
+
+    @if (TempData["Flash"] is string ok && !string.IsNullOrWhiteSpace(ok))
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @ok
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (TempData["FlashError"] is string err && !string.IsNullOrWhiteSpace(err))
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @err
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="row g-3">
+        <section class="col-12 col-lg-6">
+            <div class="card shadow-sm">
+                <div class="card-header fw-semibold">Upload your credit agreement</div>
+                <div class="card-body">
+                    <form asp-action="Upload" method="post" enctype="multipart/form-data" class="vstack gap-3">
+                        @Html.AntiForgeryToken()
+                        <div>
+                            <label class="form-label">Choose file</label>
+                            <input type="file" name="doc" class="form-control"
+                                   accept=".pdf,.png,.jpg,.jpeg,.doc,.docx" />
+                            <div class="form-text">
+                                The file is stored securely in Azure Files under your temporary session profile.
+                            </div>
+                        </div>
+                        <div class="d-grid d-sm-flex gap-2">
+                            <button class="btn btn-primary">Upload</button>
+                            <a asp-controller="Products" asp-action="Index" class="btn btn-outline-secondary">Back to Products</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <aside class="col-12 col-lg-6">
+            <div class="card shadow-sm">
+                <div class="card-header fw-semibold">Latest upload</div>
+                <div class="card-body">
+                    @if (hasExisting)
+                    {
+                        <dl class="row mb-0">
+                            <dt class="col-4 col-md-3">Status</dt>
+                            <dd class="col-8 col-md-9">@status</dd>
+
+                            <dt class="col-4 col-md-3">Uploaded</dt>
+                            <dd class="col-8 col-md-9">@uploadedAt?.LocalDateTime</dd>
+
+                            <dt class="col-4 col-md-3">Path</dt>
+                            <dd class="col-8 col-md-9"><code>@path</code></dd>
+
+                            @if (!string.IsNullOrWhiteSpace(downloadUrl))
+                            {
+                                <dt class="col-4 col-md-3">Download</dt>
+                                <dd class="col-8 col-md-9">
+                                    <a href="@downloadUrl" target="_blank" rel="noopener">Open file</a>
+                                </dd>
+                            }
+                        </dl>
+                    }
+                    else
+                    {
+                        <div class="text-muted">No contract uploaded yet.</div>
+                    }
+                </div>
+            </div>
+        </aside>
+    </div>
+</div>

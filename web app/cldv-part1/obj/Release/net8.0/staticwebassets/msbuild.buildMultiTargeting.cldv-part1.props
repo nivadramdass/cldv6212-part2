@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="../build/cldv-part1.props" />
+</Project>

@@ -1,0 +1,354 @@
+@* Views/Products/Index.cshtml (full) *@
+@model cldv_part1.Models.ProductsIndexViewModel
+@{
+    ViewData["Title"] = "Our Products";
+    var effectiveMaxPrice = Model.Filters.MaxPrice ?? Model.PriceRange.Max;
+
+    // pagination from ViewBag (set in controller)
+    int page       = ViewBag.Page       ?? 1;
+    int pageSize   = ViewBag.PageSize   ?? 12;
+    int total      = ViewBag.TotalItems ?? Model.Products.Count;
+    int totalPages = ViewBag.TotalPages ?? 1;
+    int startItem  = ViewBag.StartItem  ?? 0;
+    int endItem    = ViewBag.EndItem    ?? 0;
+
+    // helper to build page urls while preserving current filters (including multi keywords)
+    Func<int,int,string> pageUrl = (p, ps) => {
+        var url = Url.Action("Index", new {
+            categoryId = Model.Filters.CategoryId,
+            Query      = Model.Filters.Query,
+            Sort       = Model.Filters.Sort,
+            maxPrice   = effectiveMaxPrice,
+            page       = p,
+            pageSize   = ps
+        }) ?? "#";
+        if (Model.Filters.Keywords != null)
+        {
+            foreach (var kw in Model.Filters.Keywords)
+                url += $"&keywords={Uri.EscapeDataString(kw)}";
+        }
+        return url;
+    };
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/products.css" asp-append-version="true" />
+}
+
+<div class="container-fluid py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+        <h1 class="display-6 m-0">Our Products</h1>
+
+        <!-- Page size selector -->
+        <form method="get" asp-action="Index" class="d-flex align-items-center gap-2">
+            <span class="text-muted small">Per page</span>
+            <select name="pageSize" class="form-select form-select-sm" onchange="this.form.submit()">
+                @{
+                    int[] sizes = new[] { 6, 12, 24, 48 };
+                    foreach (var s in sizes)
+                    {
+                        <option value="@s" selected="@(s == pageSize ? "selected" : null)">@s</option>
+                    }
+                }
+            </select>
+            <input type="hidden" name="page" value="1" />
+            <input type="hidden" name="categoryId" value="@Model.Filters.CategoryId" />
+            <input type="hidden" name="Query" value="@Model.Filters.Query" />
+            <input type="hidden" name="Sort" value="@Model.Filters.Sort" />
+            <input type="hidden" name="maxPrice" value="@effectiveMaxPrice" />
+            @if (Model.Filters.Keywords != null)
+            {
+                foreach (var kw in Model.Filters.Keywords)
+                {
+                    <input type="hidden" name="keywords" value="@kw" />
+                }
+            }
+        </form>
+
+        <!-- Shows only in Admin mode via JS/localStorage -->
+        <a id="btnAddProduct" asp-action="Create" class="btn btn-primary d-none">+ Add Product</a>
+    </div>
+
+    @if (TempData["Flash"] is string flash && !string.IsNullOrWhiteSpace(flash))
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @flash
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="row g-3">
+        <!-- Left: Categories -->
+        <aside class="col-12 col-lg-3">
+            <div class="card shadow-sm">
+                <div class="card-header fw-semibold">Categories</div>
+                <div class="list-group list-group-flush">
+                    <a asp-action="Index"
+                       asp-route-categoryId=""
+                       asp-route-page="1"
+                       asp-route-pageSize="@pageSize"
+                       class="list-group-item list-group-item-action @(string.IsNullOrEmpty(Model.Filters.CategoryId) ? "active" : "")">
+                        All
+                    </a>
+                    @foreach (var c in Model.Categories)
+                    {
+                        <a asp-action="Index"
+                           asp-route-categoryId="@c.Id"
+                           asp-route-page="1"
+                           asp-route-pageSize="@pageSize"
+                           class="list-group-item list-group-item-action @(Model.Filters.CategoryId == c.Id ? "active" : "")">
+                            @c.Name
+                        </a>
+                    }
+                </div>
+            </div>
+        </aside>
+
+        <!-- Middle: Keywords + Cost slider -->
+        <aside class="col-12 col-lg-3">
+            <div class="card shadow-sm">
+                <div class="card-header fw-semibold">Filter</div>
+                <div class="card-body">
+                    <form method="get" asp-action="Index" class="vstack gap-3">
+                        <input type="hidden" name="categoryId" value="@Model.Filters.CategoryId" />
+                        <input type="hidden" name="page" value="1" />
+                        <input type="hidden" name="pageSize" value="@pageSize" />
+
+                        <!-- Keywords -->
+                        <div>
+                            <div class="fw-semibold mb-2">Keywords</div>
+                            <div class="d-flex flex-wrap gap-2">
+                                @foreach (var kw in Model.Keywords)
+                                {
+                                    var isOn = Model.Filters.Keywords?.Contains(kw) == true;
+                                    <label class="btn btn-sm @(isOn ? "btn-primary" : "btn-outline-primary")">
+                                        <input type="checkbox" name="keywords" value="@kw" class="d-none" @(isOn ? "checked" : "") />
+                                        @kw
+                                    </label>
+                                }
+                            </div>
+                        </div>
+
+                        <!-- Cost slider -->
+                        <div>
+                            <div class="fw-semibold mb-2">
+                                Max Price: <span id="maxPriceVal">@($"R{effectiveMaxPrice}")</span>
+                            </div>
+                            <input type="range"
+                                   name="maxPrice"
+                                   min="@Model.PriceRange.Min"
+                                   max="@Model.PriceRange.Max"
+                                   step="1"
+                                   value="@effectiveMaxPrice"
+                                   class="form-range"
+                                   oninput="document.getElementById('maxPriceVal').innerText='R'+this.value" />
+                            <div class="d-flex justify-content-between small text-muted">
+                                <span>@($"R{Model.PriceRange.Min}")</span>
+                                <span>@($"R{Model.PriceRange.Max}")</span>
+                            </div>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-dark">Apply Filters</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Right: Main section -->
+        <section class="col-12 col-lg-6">
+            <!-- Search + sort -->
+            <div class="card shadow-sm mb-3">
+                <div class="card-body">
+                    <form method="get" asp-action="Index" class="row g-2 align-items-center">
+                        <input type="hidden" name="categoryId" value="@Model.Filters.CategoryId" />
+                        <input type="hidden" name="page" value="1" />
+                        <input type="hidden" name="pageSize" value="@pageSize" />
+                        @if (Model.Filters.Keywords != null)
+                        {
+                            foreach (var kw in Model.Filters.Keywords)
+                            {
+                                <input type="hidden" name="keywords" value="@kw" />
+                            }
+                        }
+                        <input type="hidden" name="maxPrice" value="@effectiveMaxPrice" />
+
+                        <div class="col-12 col-md">
+                            <input name="Query" value="@Model.Filters.Query" class="form-control" placeholder="Search products..." />
+                        </div>
+
+                        <div class="col-12 col-md-auto d-flex align-items-center gap-2">
+                            <label class="small text-muted mb-0">Sort by</label>
+                            <select name="Sort" class="form-select">
+                                @{
+                                    var sort = Model.Filters.Sort ?? "new";
+                                    var options = new[]
+                                    {
+                                        (Value: "new",        Text: "Newest"),
+                                        (Value: "price_asc",  Text: "Price ↑"),
+                                        (Value: "price_desc", Text: "Price ↓"),
+                                        (Value: "rating",     Text: "Rating")
+                                    };
+                                }
+                                @foreach (var o in options)
+                                {
+                                    <option value="@o.Value" selected="@(string.Equals(sort, o.Value, StringComparison.OrdinalIgnoreCase) ? "selected" : null)">@o.Text</option>
+                                }
+                            </select>
+                            <button class="btn btn-primary">Go</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="d-flex align-items-center justify-content-between small text-muted mb-2">
+                <div>
+                    Showing @startItem–@endItem of @total
+                </div>
+            </div>
+
+            <!-- Products grid (more columns on large screens to keep thumbs compact) -->
+            <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 row-cols-xxl-5 g-3">
+                @foreach (var p in Model.Products)
+                {
+                    <div class="col">
+                        <div class="card h-100 product-card">
+                            <!-- SQUARE THUMB via Bootstrap ratio -->
+                            <div class="ratio ratio-1x1 product-thumb">
+                                <img src="@p.ImageUrl" alt="@p.Name" loading="lazy" />
+
+                                <!-- Hover overlay (customer only; hidden in admin via JS) -->
+                                <div class="hover-overlay admin-hide">
+                                    <form asp-controller="Cart" asp-action="Add" method="post" class="d-inline">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@p.Id" />
+                                        <input type="hidden" name="name" value="@p.Name" />
+                                        <input type="hidden" name="price" value="@p.Price" />
+                                        <input type="hidden" name="imageUrl" value="@p.ImageUrl" />
+                                        <button class="btn btn-sm btn-light">Add to Cart</button>
+                                    </form>
+                                </div>
+                            </div>
+
+                            <div class="card-body">
+                                <div class="small text-muted">@p.CategoryName</div>
+                                <div class="fw-semibold">@p.Name</div>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="fw-bold">@($"R{p.Price:0.##}")</span>
+                                    <span class="badge bg-success">★ @p.Rating</span>
+                                </div>
+                            </div>
+
+                            <!-- ADMIN ACTIONS (visible only in Admin mode) -->
+                            <div class="admin-only d-none">
+                                <a asp-action="Edit" asp-route-id="@p.Id"
+                                   asp-route-returnUrl="@(Context.Request.Path + Context.Request.QueryString)"
+                                   class="btn btn-sm btn-warning">Edit</a>
+
+                                <form asp-action="Delete" method="post" class="d-inline"
+                                      onsubmit="return confirm('Delete @p.Name? This cannot be undone.');">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@p.Id" />
+                                    <input type="hidden" name="returnUrl" value="@(Context.Request.Path + Context.Request.QueryString)" />
+                                    <button class="btn btn-sm btn-danger">Delete</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            @if (!Model.Products.Any())
+            {
+                <div class="alert alert-light border mt-3">
+                    No products found with the current filters.
+                </div>
+            }
+
+            <!-- Pager -->
+            @if (totalPages > 1)
+            {
+                int window = 2;
+                int start = Math.Max(1, page - window);
+                int end = Math.Min(totalPages, page + window);
+
+                <nav class="mt-3" aria-label="Products pages">
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item @(page <= 1 ? "disabled" : "")">
+                            <a class="page-link" href="@(pageUrl(page-1, pageSize))" aria-label="Previous">&laquo;</a>
+                        </li>
+
+                        @* Leading *@
+                        @if (start > 1)
+                        {
+                            <li class="page-item"><a class="page-link" href="@(pageUrl(1, pageSize))">1</a></li>
+                            @if (start > 2)
+                            {
+                                <li class="page-item disabled"><span class="page-link">…</span></li>
+                            }
+                        }
+
+                        @for (int i = start; i <= end; i++)
+                        {
+                            <li class="page-item @(i == page ? "active" : "")">
+                                <a class="page-link" href="@(pageUrl(i, pageSize))">@i</a>
+                            </li>
+                        }
+
+                        @* Trailing *@
+                        @if (end < totalPages)
+                        {
+                            if (end < totalPages - 1)
+                            {
+                                <li class="page-item disabled"><span class="page-link">…</span></li>
+                            }
+                            <li class="page-item"><a class="page-link" href="@(pageUrl(totalPages, pageSize))">@totalPages</a></li>
+                        }
+
+                        <li class="page-item @(page >= totalPages ? "disabled" : "")">
+                            <a class="page-link" href="@(pageUrl(page+1, pageSize))" aria-label="Next">&raquo;</a>
+                        </li>
+                    </ul>
+                </nav>
+            }
+        </section>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+(function () {
+    const addBtn = document.getElementById('btnAddProduct');
+
+    function applyMode(mode) {
+        const isAdmin = mode === 'admin';
+
+        // Flag the body so CSS can react
+        document.body.classList.toggle('admin-mode', isAdmin);
+
+        // Toggle the "+ Add Product" and all admin-only controls
+        if (addBtn) addBtn.classList.toggle('d-none', !isAdmin);
+        document.querySelectorAll('.admin-only')
+            .forEach(el => el.classList.toggle('d-none', !isAdmin));
+
+        // Hide cart overlays in admin
+        document.querySelectorAll('.admin-hide')
+            .forEach(el => el.classList.toggle('d-none', isAdmin));
+    }
+
+    function getMode() {
+        return localStorage.getItem('navMode') || 'customer';
+    }
+
+    // Initial
+    applyMode(getMode());
+
+    // Listen for your _Layout broadcast (dispatches 'navModeChanged')
+    window.addEventListener('navModeChanged', (e) => {
+        const mode = (e && e.detail && e.detail.mode) || 'customer';
+        applyMode(mode);
+    });
+})();
+</script>
+}

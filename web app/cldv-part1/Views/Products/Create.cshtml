@@ -1,0 +1,79 @@
+@model cldv_part1.Models.ProductCreateDto
+@using Microsoft.AspNetCore.Mvc.Rendering
+@using cldv_part1.Models
+@{
+    ViewData["Title"] = "Create Product";
+
+    // Build a SelectList that works whether ViewBag.Categories is List<CategoryDto> or List<(string Id,string Name)>
+    var catDtos = ViewBag.Categories as IEnumerable<CategoryDto>;
+    var catTuples = ViewBag.Categories as IEnumerable<(string Id, string Name)>;
+
+    IEnumerable<SelectListItem> catItems = Enumerable.Empty<SelectListItem>();
+    if (catDtos != null)
+    {
+        catItems = catDtos.Select(c => new SelectListItem { Value = c.Id, Text = c.Name });
+    }
+    else if (catTuples != null)
+    {
+        catItems = catTuples.Select(c => new SelectListItem { Value = c.Id, Text = c.Name });
+    }
+}
+
+<div class="container py-4">
+    <h1 class="mb-3">Create Product</h1>
+
+    <!-- show any server-side errors (e.g. storage, validation) -->
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <form asp-action="Create" method="post" enctype="multipart/form-data" class="vstack gap-3">
+        @Html.AntiForgeryToken()
+
+        <div class="row g-3">
+            <div class="col-12 col-md-6">
+                <label asp-for="CategoryId" class="form-label">Category</label>
+                <select asp-for="CategoryId" class="form-select" asp-items="catItems" required>
+                    <option value="">-- choose --</option>
+                </select>
+                <span asp-validation-for="CategoryId" class="text-danger"></span>
+            </div>
+
+            <div class="col-12 col-md-6">
+                <label asp-for="Name" class="form-label">Product name</label>
+                <input asp-for="Name" class="form-control" required />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <label asp-for="Price" class="form-label">Price</label>
+                <input asp-for="Price" type="number" step="0.01" min="0" class="form-control" />
+                <span asp-validation-for="Price" class="text-danger"></span>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <label asp-for="Rating" class="form-label">Rating (0–5)</label>
+                <input asp-for="Rating" type="number" step="0.1" min="0" max="5" class="form-control" />
+                <span asp-validation-for="Rating" class="text-danger"></span>
+            </div>
+
+            <div class="col-12">
+                <label asp-for="KeywordsCsv" class="form-label">Keywords (comma-separated)</label>
+                <input asp-for="KeywordsCsv" class="form-control" placeholder="e.g. new,eco,4k" />
+            </div>
+
+            <div class="col-12">
+                <label class="form-label">Image</label>
+                <input type="file" name="image" accept="image/*" class="form-control" />
+                <div class="form-text">Uploaded to the <code>product-images</code> blob container.</div>
+            </div>
+        </div>
+
+        <div class="d-flex gap-2">
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+            <button type="submit" class="btn btn-primary">Create</button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

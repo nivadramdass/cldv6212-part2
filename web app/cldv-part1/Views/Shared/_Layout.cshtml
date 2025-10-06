@@ -1,0 +1,173 @@
+﻿@* Views/Shared/_Layout.cshtml *@
+@{
+    var title = ViewData["Title"] as string ?? "ABC Retail";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@title - ABC Retail</title>
+
+    @RenderSection("Styles", required: false)
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="app-shell">
+        <!-- Left: vertical thin sidebar -->
+        <nav id="sidebar" class="sidebar" data-mode="customer" aria-label="Global">
+
+            <!-- Brand: small logo collapsed, full logo expanded -->
+            <a class="brand" asp-controller="Home" asp-action="Index" aria-label="ABC Retail">
+                <img class="logo-small" src="~/Content/Images/ABCLogosmall.svg" asp-append-version="true" alt="ABC Retail" />
+                <img class="logo-full"  src="~/Content/Images/ABCRetailLogo.svg" asp-append-version="true" alt="ABC Retail" />
+            </a>
+
+            <!-- Simple centered switch; labels are OUTSIDE and only show when nav is big -->
+            <div class="mode-row">
+                <span class="mode-label left" data-for="customer">Customer</span>
+                <label class="simple-switch" title="Switch Customer/Admin">
+                    <input type="checkbox" id="modeToggle" aria-label="Toggle Admin mode" />
+                    <span class="track"><span class="thumb"></span></span>
+                </label>
+                <span class="mode-label right" data-for="admin">Admin</span>
+            </div>
+
+            <!-- CUSTOMER MENU (now includes Dummy Contracts) -->
+            <ul class="menu" data-for="customer">
+                <li>
+                    <a asp-controller="Trending" asp-action="Index">
+                        <img class="icon" src="~/Content/Images/Trendingupicon.svg" asp-append-version="true" alt="" />
+                        <span class="label">Trending</span>
+                    </a>
+                </li>
+                <li>
+                    <a asp-controller="Products" asp-action="Index">
+                        <img class="icon" src="~/Content/Images/productIcon.svg" asp-append-version="true" alt="" />
+                        <span class="label">Products</span>
+                    </a>
+                </li>
+                <li>
+                    <a asp-controller="Cart" asp-action="Index">
+                        <img class="icon" src="~/Content/Images/Shoppingcarticon.svg" asp-append-version="true" alt="" />
+                        <span class="label">My Cart</span>
+                    </a>
+                </li>
+                <li>
+                    <a asp-controller="Contracts" asp-action="Index">
+                        <img class="icon" src="~/Content/Images/dummycontracticon.svg" asp-append-version="true" alt="" />
+                        <span class="label">Dummy Contracts</span>
+                    </a>
+                </li>
+
+                <!-- push bottom items down -->
+                <li class="push" aria-hidden="true"></li>
+
+                <!-- pretty separator + logout -->
+                <li class="sep" aria-hidden="true"></li>
+                <li class="logout">
+                    <a asp-controller="Account" asp-action="Logout">
+                        <img class="icon" src="~/Content/Images/logouticon.svg" asp-append-version="true" alt="" />
+                        <span class="label">Logout</span>
+                    </a>
+                </li>
+            </ul>
+
+            <!-- ADMIN MENU (removed Dummy Contracts here) -->
+            <ul class="menu" data-for="admin" hidden>
+                <li>
+                    <a asp-controller="Trending" asp-action="Index">
+                        <img class="icon" src="~/Content/Images/Trendingupicon.svg" asp-append-version="true" alt="" />
+                        <span class="label">Trending</span>
+                    </a>
+                </li>
+                <li>
+                    <a asp-controller="Products" asp-action="Index">
+                        <img class="icon" src="~/Content/Images/productIcon.svg" asp-append-version="true" alt="" />
+                        <span class="label">Products</span>
+                    </a>
+                </li>
+                <li>
+                    <a asp-controller="Customers" asp-action="Index">
+                        <img class="icon" src="~/Content/Images/customericon.svg" asp-append-version="true" alt="" />
+                        <span class="label">Customers</span>
+                    </a>
+                </li>
+                <li>
+                    <a asp-controller="Orders" asp-action="Index">
+                        <span class="icon text-fallback" aria-hidden="true">ORD</span>
+                        <span class="label">Orders</span>
+                    </a>
+                </li>
+
+                <li class="push" aria-hidden="true"></li>
+                <li class="sep" aria-hidden="true"></li>
+                <li class="logout">
+                    <a asp-controller="Account" asp-action="Logout">
+                        <img class="icon" src="~/Content/Images/logouticon.svg" asp-append-version="true" alt="" />
+                        <span class="label">Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Right: page content -->
+        <main class="content" tabindex="-1">
+            <div class="container-fluid py-4">
+                @RenderBody()
+            </div>
+        </main>
+    </div>
+
+    @RenderSection("Scripts", required: false)
+
+    <script>
+        (function () {
+            const sidebar = document.getElementById('sidebar');
+            const toggle = document.getElementById('modeToggle');
+
+            const saved = localStorage.getItem('navMode');
+            if (saved === 'admin' || saved === 'customer') {
+                sidebar.dataset.mode = saved;
+                toggle.checked = (saved === 'admin');
+            }
+
+            function applyMode(mode) {
+                sidebar.dataset.mode = mode;
+                document.querySelectorAll('#sidebar .menu').forEach(ul => {
+                    ul.hidden = (ul.getAttribute('data-for') !== mode);
+                });
+                document.querySelectorAll('.mode-row .mode-label').forEach(lbl => {
+                    lbl.classList.toggle('active', lbl.dataset.for === mode);
+                });
+                localStorage.setItem('navMode', mode);
+
+                // notify pages (e.g., Products/Index) to show admin-only buttons
+                window.dispatchEvent(new CustomEvent('navModeChanged', { detail: { mode } }));
+            }
+            applyMode(sidebar.dataset.mode || 'customer');
+
+            toggle.addEventListener('change', () => {
+                applyMode(toggle.checked ? 'admin' : 'customer');
+            });
+
+            // Mobile swipe expand/collapse
+            let startX = null, expanded = false;
+            const THRESH = 40;
+            sidebar.addEventListener('touchstart', (e) => {
+                startX = e.touches[0].clientX;
+                expanded = sidebar.classList.contains('expanded');
+            }, { passive: true });
+            sidebar.addEventListener('touchmove', (e) => {
+                if (startX == null) return;
+                const dx = e.touches[0].clientX - startX;
+                if (!expanded && dx > THRESH) { sidebar.classList.add('expanded'); expanded = true; }
+                else if (expanded && dx < -THRESH) { sidebar.classList.remove('expanded'); expanded = false; }
+            }, { passive: true });
+            sidebar.addEventListener('touchend', () => { startX = null; }, { passive: true });
+        })();
+    </script>
+</body>
+</html>

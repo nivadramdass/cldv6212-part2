@@ -1,0 +1,305 @@
+{
+  "Files": [
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/obj/Release/net8.0/scopedcss/projectbundle/cldv-part1.bundle.scp.css",
+      "PackagePath": "staticwebassets/cldv-part1.bundle.scp.css"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/Content/Images/ABCLogosmall.svg",
+      "PackagePath": "staticwebassets/Content/Images/ABCLogosmall.svg"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/Content/Images/ABCRetailLogo.svg",
+      "PackagePath": "staticwebassets/Content/Images/ABCRetailLogo.svg"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/Content/Images/Shoppingcarticon.svg",
+      "PackagePath": "staticwebassets/Content/Images/Shoppingcarticon.svg"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/Content/Images/Trendingupicon.svg",
+      "PackagePath": "staticwebassets/Content/Images/Trendingupicon.svg"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/Content/Images/customericon.svg",
+      "PackagePath": "staticwebassets/Content/Images/customericon.svg"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/Content/Images/dummycontracticon.svg",
+      "PackagePath": "staticwebassets/Content/Images/dummycontracticon.svg"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/Content/Images/logouticon.svg",
+      "PackagePath": "staticwebassets/Content/Images/logouticon.svg"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/Content/Images/productIcon.svg",
+      "PackagePath": "staticwebassets/Content/Images/productIcon.svg"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/css/home-index.css",
+      "PackagePath": "staticwebassets/css/home-index.css"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/css/product.css",
+      "PackagePath": "staticwebassets/css/product.css"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/css/site.css",
+      "PackagePath": "staticwebassets/css/site.css"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/favicon.ico",
+      "PackagePath": "staticwebassets/favicon.ico"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/js/site.js",
+      "PackagePath": "staticwebassets/js/site.js"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/bootstrap/LICENSE",
+      "PackagePath": "staticwebassets/lib/bootstrap"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.css",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-grid.css"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.css.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-grid.css.map"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.min.css",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-grid.min.css"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.min.css.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-grid.min.css.map"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.rtl.css",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-grid.rtl.css"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.rtl.css.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-grid.rtl.css.map"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.rtl.min.css",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-grid.rtl.min.css"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.rtl.min.css.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-grid.rtl.min.css.map"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.css",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-reboot.css"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.css.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-reboot.css.map"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.min.css",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-reboot.min.css"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.min.css.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-reboot.min.css.map"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.rtl.css",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-reboot.rtl.css"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.rtl.css.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-reboot.rtl.css.map"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.rtl.min.css",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-reboot.rtl.min.css"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.rtl.min.css.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-reboot.rtl.min.css.map"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.css",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-utilities.css"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.css.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-utilities.css.map"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.min.css",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-utilities.min.css"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.min.css.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-utilities.min.css.map"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.rtl.css",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-utilities.rtl.css"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.rtl.css.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-utilities.rtl.css.map"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.rtl.min.css",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-utilities.rtl.min.css"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.rtl.min.css.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-utilities.rtl.min.css.map"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/bootstrap/dist/css/bootstrap.css",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap.css"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/bootstrap/dist/css/bootstrap.css.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap.css.map"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/bootstrap/dist/css/bootstrap.min.css",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap.min.css"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/bootstrap/dist/css/bootstrap.min.css.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap.min.css.map"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/bootstrap/dist/css/bootstrap.rtl.css",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap.rtl.css"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/bootstrap/dist/css/bootstrap.rtl.css.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap.rtl.css.map"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/bootstrap/dist/css/bootstrap.rtl.min.css",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap.rtl.min.css"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/bootstrap/dist/css/bootstrap.rtl.min.css.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap.rtl.min.css.map"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/bootstrap/dist/js/bootstrap.bundle.js",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/js/bootstrap.bundle.js"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/bootstrap/dist/js/bootstrap.bundle.js.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/js/bootstrap.bundle.js.map"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/bootstrap/dist/js/bootstrap.bundle.min.js",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/js/bootstrap.bundle.min.js"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/bootstrap/dist/js/bootstrap.bundle.min.js.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/js/bootstrap.bundle.min.js.map"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/bootstrap/dist/js/bootstrap.esm.js",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/js/bootstrap.esm.js"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/bootstrap/dist/js/bootstrap.esm.js.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/js/bootstrap.esm.js.map"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/bootstrap/dist/js/bootstrap.esm.min.js",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/js/bootstrap.esm.min.js"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/bootstrap/dist/js/bootstrap.esm.min.js.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/js/bootstrap.esm.min.js.map"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/bootstrap/dist/js/bootstrap.js",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/js/bootstrap.js"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/bootstrap/dist/js/bootstrap.js.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/js/bootstrap.js.map"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/bootstrap/dist/js/bootstrap.min.js",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/js/bootstrap.min.js"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/bootstrap/dist/js/bootstrap.min.js.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/js/bootstrap.min.js.map"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/jquery-validation-unobtrusive/LICENSE.txt",
+      "PackagePath": "staticwebassets/lib/jquery-validation-unobtrusive/LICENSE.txt"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js",
+      "PackagePath": "staticwebassets/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js",
+      "PackagePath": "staticwebassets/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/jquery-validation/LICENSE.md",
+      "PackagePath": "staticwebassets/lib/jquery-validation/LICENSE.md"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/jquery-validation/dist/additional-methods.js",
+      "PackagePath": "staticwebassets/lib/jquery-validation/dist/additional-methods.js"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/jquery-validation/dist/additional-methods.min.js",
+      "PackagePath": "staticwebassets/lib/jquery-validation/dist/additional-methods.min.js"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/jquery-validation/dist/jquery.validate.js",
+      "PackagePath": "staticwebassets/lib/jquery-validation/dist/jquery.validate.js"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/jquery-validation/dist/jquery.validate.min.js",
+      "PackagePath": "staticwebassets/lib/jquery-validation/dist/jquery.validate.min.js"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/jquery/LICENSE.txt",
+      "PackagePath": "staticwebassets/lib/jquery/LICENSE.txt"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/jquery/dist/jquery.js",
+      "PackagePath": "staticwebassets/lib/jquery/dist/jquery.js"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/jquery/dist/jquery.min.js",
+      "PackagePath": "staticwebassets/lib/jquery/dist/jquery.min.js"
+    },
+    {
+      "Id": "/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/wwwroot/lib/jquery/dist/jquery.min.map",
+      "PackagePath": "staticwebassets/lib/jquery/dist/jquery.min.map"
+    },
+    {
+      "Id": "obj/Release/net8.0/staticwebassets/msbuild.build.cldv-part1.props",
+      "PackagePath": "build\\cldv-part1.props"
+    },
+    {
+      "Id": "obj/Release/net8.0/staticwebassets/msbuild.buildMultiTargeting.cldv-part1.props",
+      "PackagePath": "buildMultiTargeting\\cldv-part1.props"
+    },
+    {
+      "Id": "obj/Release/net8.0/staticwebassets/msbuild.buildTransitive.cldv-part1.props",
+      "PackagePath": "buildTransitive\\cldv-part1.props"
+    },
+    {
+      "Id": "obj/Release/net8.0/staticwebassets/msbuild.cldv-part1.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

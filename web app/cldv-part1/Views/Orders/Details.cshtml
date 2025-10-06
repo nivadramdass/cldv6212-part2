@@ -1,0 +1,50 @@
+@* Views/Orders/Details.cshtml *@
+@model Azure.Data.Tables.TableEntity
+@{
+    ViewData["Title"] = "Order Details";
+    var itemsJson  = Model.GetString("ItemsJson") ?? "[]";
+    var created    = Model.GetDateTimeOffset("CreatedAt")?.LocalDateTime;
+    var total      = Model.GetDouble("Total") ?? 0;
+    var status     = Model.GetString("Status") ?? "Created";
+
+    var customerId    = Model.GetString("CustomerId") ?? "";
+    var customerName  = Model.GetString("CustomerName") ?? "Guest";
+    var customerEmail = Model.GetString("CustomerEmail") ?? "";
+}
+<div class="container py-4">
+    <h1 class="mb-3">Order @Model.RowKey</h1>
+
+    <div class="card shadow-sm mb-3">
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-12 col-md-6">
+                    <div><strong>Created:</strong> @created</div>
+                    <div><strong>Total:</strong> @($"R{total:0.##}")</div>
+                    <div><strong>Status:</strong> @status</div>
+                </div>
+                <div class="col-12 col-md-6">
+                    <div><strong>Customer:</strong> @customerName</div>
+                    <div>
+                        <strong>Email:</strong>
+                        @if (!string.IsNullOrWhiteSpace(customerEmail))
+                        {
+                            <a href="mailto:@customerEmail">@customerEmail</a>
+                        }
+                        else
+                        {
+                            <span class="text-muted">n/a</span>
+                        }
+                    </div>
+                    <div><strong>Customer Id:</strong> <code>@customerId</code></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header fw-semibold">Items</div>
+        <div class="card-body">
+            <pre class="mb-0" style="white-space:pre-wrap">@itemsJson</pre>
+        </div>
+    </div>
+</div>

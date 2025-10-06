@@ -1,0 +1,17 @@
+/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/bin/Release/net8.0/publish/cldv-part1
+/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/bin/Release/net8.0/publish/appsettings.Development.json
+/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/bin/Release/net8.0/publish/appsettings.json
+/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/bin/Release/net8.0/publish/cldv-part1.dll
+/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/bin/Release/net8.0/publish/cldv-part1.deps.json
+/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/bin/Release/net8.0/publish/cldv-part1.runtimeconfig.json
+/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/bin/Release/net8.0/publish/cldv-part1.pdb
+/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/bin/Release/net8.0/publish/Azure.Core.dll
+/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/bin/Release/net8.0/publish/Azure.Data.Tables.dll
+/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/bin/Release/net8.0/publish/Azure.Storage.Blobs.dll
+/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/bin/Release/net8.0/publish/Azure.Storage.Common.dll
+/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/bin/Release/net8.0/publish/Azure.Storage.Files.Shares.dll
+/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/bin/Release/net8.0/publish/Azure.Storage.Queues.dll
+/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/bin/Release/net8.0/publish/Microsoft.Bcl.AsyncInterfaces.dll
+/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/bin/Release/net8.0/publish/System.ClientModel.dll
+/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/bin/Release/net8.0/publish/System.IO.Hashing.dll
+/Users/nivadramdass/Documents/2025/cldv/part1/cldv6212-part-1-nivadramdass/cldv-part1/bin/Release/net8.0/publish/System.Memory.Data.dll

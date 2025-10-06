@@ -1,0 +1,46 @@
+@* Views/Orders/Index.cshtml *@
+@model IReadOnlyList<Azure.Data.Tables.TableEntity>
+@{
+    ViewData["Title"] = "Orders";
+}
+<div class="container py-4">
+    <h1 class="mb-3">Orders</h1>
+
+    <div class="card shadow-sm">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Order Id</th>
+                        <th>Created</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var e in Model)
+                {
+                    var id = e.RowKey;
+                    var created = e.GetDateTimeOffset("CreatedAt") ?? DateTimeOffset.MinValue;
+                    var total = e.GetDouble("Total") ?? 0;
+                    var status = e.GetString("Status") ?? "";
+                    <tr>
+                        <td><code>@id</code></td>
+                        <td>@created.LocalDateTime</td>
+                        <td>@($"R{total:0.##}")</td>
+                        <td>@status</td>
+                        <td class="text-end">
+                            <a asp-action="Details" asp-route-id="@id" class="btn btn-sm btn-outline-secondary">Details</a>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+        @if (!Model.Any())
+        {
+            <div class="p-3 text-muted">No orders yet.</div>
+        }
+    </div>
+</div>
